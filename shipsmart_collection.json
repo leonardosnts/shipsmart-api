@@ -1,0 +1,172 @@
+{
+    "info": {
+        "name": "API Agenda de Contatos",
+        "description": "Collection para testar os endpoints CRUD de contatos",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "item": [
+        {
+            "name": "Contacts",
+            "item": [
+                {
+                    "name": "Listar todos os contatos",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/contacts",
+                            "host": ["{{base_url}}"],
+                            "path": ["api", "contacts"]
+                        }
+                    }
+                },
+                {
+                    "name": "Buscar contato por ID",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/contacts/1",
+                            "host": ["{{base_url}}"],
+                            "path": ["api", "contacts", "1"]
+                        }
+                    }
+                },
+                {
+                    "name": "Criar contato com endereço",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"name\": \"João Silva\",\n  \"email\": \"joao.silva@example.com\",\n  \"phone\": \"11999999999\",\n  \"addresses\": [\n    {\n      \"zip_code\": \"01310-100\",\n      \"city\": \"São Paulo\",\n      \"state\": \"SP\",\n      \"address\": \"Avenida Paulista\",\n      \"address_number\": \"1000\"\n    }\n  ]\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/api/contacts",
+                            "host": ["{{base_url}}"],
+                            "path": ["api", "contacts"]
+                        }
+                    }
+                },
+                {
+                    "name": "Criar contato sem endereço",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"name\": \"Maria Santos\",\n  \"email\": \"maria.santos@example.com\",\n  \"phone\": \"11988888888\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/api/contacts",
+                            "host": ["{{base_url}}"],
+                            "path": ["api", "contacts"]
+                        }
+                    }
+                },
+                {
+                    "name": "Atualizar contato completo",
+                    "request": {
+                        "method": "PUT",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"name\": \"João Silva Atualizado\",\n  \"email\": \"joao.atualizado@example.com\",\n  \"phone\": \"11977777777\",\n  \"addresses\": [\n    {\n      \"zip_code\": \"01310-200\",\n      \"city\": \"São Paulo\",\n      \"state\": \"SP\",\n      \"address\": \"Avenida Paulista\",\n      \"address_number\": \"2000\"\n    }\n  ]\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/api/contacts/1",
+                            "host": ["{{base_url}}"],
+                            "path": ["api", "contacts", "1"]
+                        }
+                    }
+                },
+                {
+                    "name": "Atualizar parcialmente",
+                    "request": {
+                        "method": "PUT",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"phone\": \"11966666666\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/api/contacts/1",
+                            "host": ["{{base_url}}"],
+                            "path": ["api", "contacts", "1"]
+                        }
+                    }
+                },
+                {
+                    "name": "Deletar contato",
+                    "request": {
+                        "method": "DELETE",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/contacts/1",
+                            "host": ["{{base_url}}"],
+                            "path": ["api", "contacts", "1"]
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "variable": [
+        {
+            "key": "base_url",
+            "value": "http://localhost",
+            "type": "string"
+        }
+    ]
+}
